@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>United American Party — Not Left. Not Right. United.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0B1E38;
+  --navy2:#142847;
+  --gold:#C9923A;
+  --gold-light:#E8B86D;
+  --cream:#F5F0E8;
+  --off-white:#FAF8F4;
+  --red:#B83232;
+  --text:#1A1A1A;
+  --muted:#5A5A5A;
+  --border:#D4CFC4;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;color:var(--text);background:var(--off-white);overflow-x:hidden;font-size:16px}
+
+/* NAV */
+nav{background:var(--navy);padding:.75rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(0,0,0,.4)}
+.nav-brand{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.35rem;color:#fff;letter-spacing:.04em;text-decoration:none}
+.nav-brand em{color:var(--gold);font-style:normal}
+.nav-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap;align-items:center}
+.nav-links a{color:rgba(255,255,255,.65);text-decoration:none;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold)!important;color:var(--navy)!important;padding:.45rem 1.1rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:background .2s}
+.nav-cta:hover{background:var(--gold-light)!important}
+
+/* HERO */
+.hero{background:var(--navy);min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding:5rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(255,255,255,.025) 60px),repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(255,255,255,.025) 60px);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero-inner{max-width:900px;margin:0 auto;width:100%;position:relative;z-index:1}
+.hero-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;padding:.35rem .9rem;margin-bottom:2rem}
+.hero h1{font-family:'Libre Baskerville',serif;font-size:clamp(2.8rem,6vw,5.5rem);line-height:1.02;color:#fff;margin-bottom:1.25rem;font-weight:700}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero-rule{width:60px;height:3px;background:var(--gold);margin:1.5rem 0}
+.hero-tagline{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1rem,2.5vw,1.5rem);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.9;margin-bottom:.75rem}
+.hero-sub{font-size:1rem;font-weight:300;color:rgba(255,255,255,.6);max-width:560px;line-height:1.8;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:var(--navy);padding:.8rem 2rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;border-radius:2px;text-decoration:none;display:inline-block;transition:background .2s}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{background:transparent;color:#fff;padding:.8rem 2rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid rgba(255,255,255,.3);cursor:pointer;border-radius:2px;text-decoration:none;transition:all .2s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-founding{margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.1);display:flex;gap:3rem;flex-wrap:wrap}
+.founding-stat .n{font-family:'Libre Baskerville',serif;font-size:2.2rem;font-weight:700;color:var(--gold)}
+.founding-stat .l{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:.2rem}
+.ticker{background:var(--gold);padding:.65rem 0;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-block;animation:uap-tick 35s linear infinite}
+@keyframes uap-tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:var(--navy);margin:0 2.5rem}
+.declaration{background:var(--cream);padding:5rem 2rem;text-align:center}
+.declaration blockquote{font-family:'Libre Baskerville',serif;font-size:clamp(1.1rem,2.5vw,1.75rem);font-style:italic;color:var(--navy);max-width:760px;margin:0 auto 1.5rem;line-height:1.6}
+.declaration cite{font-family:'Barlow Condensed',sans-serif;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-style:normal}
+section{padding:5rem 2rem}
+.section-label{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.6rem}
+.section-title{font-family:'Libre Baskerville',serif;font-size:clamp(1.6rem,2.8vw,2.5rem);color:var(--navy);font-weight:700;margin-bottom:.75rem;line-height:1.2}
+.section-rule{width:40px;height:2px;background:var(--gold);margin-bottom:2rem}
+.platform{background:#fff}
+.platform-inner{max-width:1200px;margin:0 auto}
+.platform-intro{max-width:600px;margin-bottom:3rem}
+.platform-intro p{font-size:.95rem;color:var(--muted);line-height:1.8}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.principle{border:1px solid var(--border);padding:2rem 1.75rem;background:var(--off-white);border-radius:3px;transition:all .25s;position:relative;overflow:hidden}
+.principle::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--gold);transition:height .3s}
+.principle:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.principle:hover::before{height:100%}
+.principle-num{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.2em;color:var(--gold);font-weight:700;margin-bottom:.6rem}
+.principle-title{font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:.75rem}
+.principle-body{font-size:.875rem;color:var(--muted);line-height:1.75}
+.why{background:var(--navy);color:#fff}
+.why-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.why-left p{font-size:.95rem;color:rgba(255,255,255,.65);line-height:1.85;margin-bottom:1.25rem;font-weight:300}
+.why-right{border-left:2px solid var(--gold);padding-left:2.5rem}
+.why-right blockquote{font-family:'Libre Baskerville',serif;font-size:1.2rem;font-style:italic;color:#fff;line-height:1.65;margin-bottom:1rem}
+.why-right cite{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-family:'Barlow Condensed',sans-serif;font-style:normal}
+.map-section{background:var(--cream);padding:5rem 2rem}
+.map-section-inner{max-width:1200px;margin:0 auto}
+.map-container{display:grid;grid-template-columns:1fr 380px;gap:3rem;align-items:start;margin-top:3rem}
+#state-map{width:100%;height:auto;cursor:pointer}
+#state-map .state-path{fill:#C5D4E8;stroke:#fff;stroke-width:1.5;transition:fill .2s;cursor:pointer}
+#state-map .state-path:hover{fill:var(--gold)}
+#state-map .state-path.selected{fill:var(--navy)}
+.state-info-panel{background:var(--navy);color:#fff;border-radius:4px;padding:2rem;min-height:400px;position:sticky;top:80px}
+.state-info-panel h3{font-family:'Libre Baskerville',serif;font-size:1.6rem;color:var(--gold);margin-bottom:.5rem}
+.state-info-panel .deadline{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:1.5rem}
+.info-block{margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.info-block:last-child{border-bottom:none}
+.info-block-label{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;font-weight:700}
+.info-block-value{font-size:.9rem;color:rgba(255,255,255,.8);line-height:1.6}
+.state-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;height:300px;text-align:center;opacity:.5}
+.state-placeholder .icon{font-size:3rem;margin-bottom:1rem}
+.state-placeholder p{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;letter-spacing:.12em;text-transform:uppercase}
+.map-tip{margin-top:1.5rem;padding:1rem 1.25rem;background:rgba(201,146,58,.1);border:1px solid rgba(201,146,58,.3);border-radius:3px}
+.map-tip p{font-size:.8rem;color:rgba(255,255,255,.6);line-height:1.6}
+.state-search{width:100%;padding:.75rem 1rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:#fff;font-family:'Barlow',sans-serif;font-size:.9rem;border-radius:2px;margin-bottom:1.5rem;outline:none}
+.state-search:focus{border-color:var(--gold)}
+.plan{background:var(--navy2)}
+.plan-inner{max-width:1100px;margin:0 auto}
+.plan-inner .section-title{color:#fff}
+.plan-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);margin-top:2.5rem}
+.plan-step{background:var(--navy);padding:1.75rem 1.5rem;transition:background .2s}
+.plan-step:hover{background:var(--navy2)}
+.step-phase{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;font-weight:700}
+.step-title{font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:.5rem}
+.step-body{font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.6}
+.step-status{display:inline-block;margin-top:.85rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:.25rem .65rem;border-radius:2px}
+.done{background:rgba(25,135,84,.2);color:#75c99d;border:1px solid rgba(25,135,84,.3)}
+.pending{background:rgba(255,193,7,.15);color:#ffc107;border:1px solid rgba(255,193,7,.25)}
+.urgent{background:rgba(184,50,50,.2);color:#f08080;border:1px solid rgba(184,50,50,.3)}
+.pledge-trigger-section{background:var(--red);padding:4rem 2rem;text-align:center}
+.pledge-trigger-inner{max-width:700px;margin:0 auto}
+.pledge-trigger-inner h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin-bottom:1rem}
+.pledge-trigger-inner p{font-size:.95rem;color:rgba(255,255,255,.75);line-height:1.8;margin-bottom:2rem;font-weight:300}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:2000;align-items:center;justify-content:center;padding:1.5rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--off-white);max-width:640px;width:100%;border-radius:4px;overflow:hidden;max-height:90vh;overflow-y:auto;position:relative}
+.modal-header{background:var(--navy);padding:2rem 2.5rem;position:relative}
+.modal-header h2{font-family:'Libre Baskerville',serif;font-size:1.75rem;color:#fff;margin-bottom:.5rem}
+.modal-header p{font-size:.85rem;color:rgba(255,255,255,.55);font-family:'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.modal-close{position:absolute;top:1.25rem;right:1.5rem;background:none;border:none;color:rgba(255,255,255,.5);font-size:1.5rem;cursor:pointer;line-height:1;padding:.25rem}
+.modal-close:hover{color:#fff}
+.modal-body{padding:2.5rem}
+.pledge-commitments{margin-bottom:2rem}
+.pledge-commitment{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 0;border-bottom:1px solid var(--border)}
+.pledge-commitment:last-child{border-bottom:none}
+.pledge-commitment .check{color:var(--gold);font-size:1.1rem;margin-top:.1rem;flex-shrink:0}
+.pledge-commitment p{font-size:.88rem;color:var(--muted);line-height:1.6}
+.pledge-commitment strong{color:var(--navy)}
+.pledge-form-fields{display:flex;flex-direction:column;gap:12px;margin-top:2rem}
+.pledge-form-fields input,.pledge-form-fields select,.pledge-form-fields textarea{background:#fff;border:1.5px solid var(--border);color:var(--text);padding:.8rem 1rem;font-family:'Barlow',sans-serif;font-size:.9rem;border-radius:3px;outline:none;transition:border-color .2s;width:100%}
+.pledge-form-fields input:focus,.pledge-form-fields select:focus,.pledge-form-fields textarea:focus{border-color:var(--gold)}
+.pledge-form-fields textarea{resize:vertical;min-height:80px}
+.pledge-form-fields label{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem;display:block}
+.pledge-agree{display:flex;align-items:flex-start;gap:.75rem;margin-top:.5rem}
+.pledge-agree input[type=checkbox]{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:var(--gold)}
+.pledge-agree label{font-size:.82rem;color:var(--muted);line-height:1.55;cursor:pointer}
+.form-success{display:none;text-align:center;padding:2rem}
+.form-success .check-big{font-size:3rem;margin-bottom:1rem}
+.form-success h3{font-family:'Libre Baskerville',serif;font-size:1.5rem;color:var(--navy);margin-bottom:.75rem}
+.form-success p{font-size:.9rem;color:var(--muted);line-height:1.7}
+.join{background:var(--navy2)}
+.join-inner{max-width:700px;margin:0 auto;text-align:center}
+.join .section-title{color:#fff}
+.join p{font-size:.95rem;color:rgba(255,255,255,.6);line-height:1.8;margin-bottom:2rem;font-weight:300}
+.join-form{display:flex;flex-direction:column;gap:10px;max-width:460px;margin:0 auto}
+.join-form input{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:#fff;padding:.8rem 1rem;font-family:'Barlow',sans-serif;font-size:.9rem;border-radius:2px;outline:none;transition:border-color .2s}
+.join-form input::placeholder{opacity:.35}
+.join-form input:focus{border-color:var(--gold)}
+.join-divider{margin:2rem 0;color:rgba(255,255,255,.2);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.social-links{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap}
+.social-link{border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);padding:.55rem 1.1rem;font-family:'Barlow Condensed',sans-serif;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all .2s}
+.social-link:hover{border-color:var(--gold);color:var(--gold)}
+.donate-section{background:var(--cream);padding:4rem 2rem}
+.donate-inner{max-width:700px;margin:0 auto;text-align:center}
+.donate-card{background:#fff;border:1px solid var(--border);border-radius:4px;padding:2.5rem;display:flex;flex-direction:column;align-items:center;max-width:360px;margin:2rem auto 0}
+.donate-card h3{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;color:var(--navy);margin-bottom:.5rem}
+.donate-card p{font-size:.82rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.6}
+.qr-placeholder{width:140px;height:140px;background:#fff;border:2px solid var(--border);border-radius:4px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;overflow:hidden}
+footer{background:var(--navy);padding:2.5rem 2rem;border-top:3px solid var(--gold)}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.25rem}
+.footer-brand{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.3rem;color:#fff;letter-spacing:.05em}
+.footer-brand em{color:var(--gold);font-style:normal}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+.footer-links a{font-size:.75rem;color:rgba(255,255,255,.4);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{font-size:.72rem;color:rgba(255,255,255,.25);width:100%;margin-top:.5rem}
+@media(max-width:900px){
+  .map-container{grid-template-columns:1fr}
+  .state-info-panel{position:static;min-height:auto}
+  .why-inner{grid-template-columns:1fr;gap:2.5rem}
+  .why-right{border-left:none;border-top:2px solid var(--gold);padding-left:0;padding-top:2rem}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hero{min-height:80vh;padding:4rem 1.25rem 3rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-brand"><em>United</em> American Party</a>
+  <ul class="nav-links">
+    <li><a href="#platform">Platform</a></li>
+    <li><a href="#why">Our Story</a></li>
+    <li><a href="#ballot-map">Ballot Access</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="https://politicalintegrity.us" target="_blank">Integrity Index</a></li>
+    <li><a href="#join" class="nav-cta">Join Us</a></li>
+  </ul>
+</nav>
+
+<div class="hero" id="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">Founded January 20, 2025 · North Dakota</span>
+    <h1>Not left.<br>Not right.<br><em>United.</em></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-tagline">We are not left. We are not right. We are United Americans.</p>
+    <p class="hero-sub">The two-party monopoly has delivered the same result for decades: more corporate influence, more insider trading, and less accountability. We're done waiting for permission to build something better.</p>
+    <div class="hero-btns"><a href="#join" class="btn-gold">Join the Movement</a><a href="#platform" class="btn-outline">See the Platform</a></div>
+    <div class="hero-founding"><div class="founding-stat"><div class="n">2025</div><div class="l">Founded</div></div><div class="founding-stat"><div class="n">9</div><div class="l">Core Principles</div></div><div class="founding-stat"><div class="n">$0</div><div class="l">Corporate Money</div></div><div class="founding-stat"><div class="n">100%</div><div class="l">People-Funded</div></div></div>
+  </div>
+</div>
+
+<div class="ticker"><div class="ticker-track"><span class="ticker-item">End Citizens United</span><span class="ticker-item">★</span><span class="ticker-item">Ban Congressional Stock Trading</span><span class="ticker-item">★</span><span class="ticker-item">Term Limits Now</span><span class="ticker-item">★</span><span class="ticker-item">End Corporate Lobbying</span><span class="ticker-item">★</span><span class="ticker-item">Restore Faith in Media</span><span class="ticker-item">★</span><span class="ticker-item">Break the Two-Party Monopoly</span><span class="ticker-item">★</span><span class="ticker-item">Tax Reform for Working Americans</span><span class="ticker-item">★</span><span class="ticker-item">Constitutional Accountability</span><span class="ticker-item">★</span><span class="ticker-item">End Citizens United</span><span class="ticker-item">★</span><span class="ticker-item">Ban Congressional Stock Trading</span><span class="ticker-item">★</span><span class="ticker-item">Term Limits Now</span><span class="ticker-item">★</span><span class="ticker-item">End Corporate Lobbying</span><span class="ticker-item">★</span><span class="ticker-item">Restore Faith in Media</span><span class="ticker-item">★</span><span class="ticker-item">Break the Two-Party Monopoly</span><span class="ticker-item">★</span><span class="ticker-item">Tax Reform for Working Americans</span><span class="ticker-item">★</span><span class="ticker-item">Constitutional Accountability</span><span class="ticker-item">★</span></div></div>
+
+<div class="declaration"><blockquote>"The two-party monopoly has delivered the same result for decades: more corporate influence, more insider trading, and less accountability. The United American Party is not a vanity project — it is a citizens' rebellion."</blockquote><cite>— Travis Lium, Founder, United American Party</cite></div>
+
+<section class="platform" id="platform"><div class="platform-inner"><p class="section-label">The Platform</p><h2 class="section-title">United American Principles</h2><div class="section-rule"></div><div class="platform-intro"><p>These are not talking points. They are demands built by citizens, for citizens. Every candidate who runs under this banner must commit to all nine — or find another party. Our principles are a living document, shaped by the people who believe accountability is not optional.</p></div><div class="principles"><div class="principle"><p class="principle-num">Principle 01</p><h3 class="principle-title">Constitutional Accountability</h3><p class="principle-body">Our founding document is the bedrock of American freedom — not a suggestion, not a talking point, not a tool for partisan convenience. We are dedicated to holding every branch of government fully accountable to the U.S. Constitution: the executive, legislative, and judicial alike. No carve-outs. No exceptions. No excuses. It is time to restore genuine respect for the rule of law in every corner of our government.</p></div><div class="principle"><p class="principle-num">Principle 02</p><h3 class="principle-title">End Corporate Lobbying</h3><p class="principle-body">The influence of corporate money and professional lobbyists has corrupted our political process for far too long. Lawmakers who are supposed to represent working Americans instead represent the highest bidders. We will work to eliminate the undue influence of special interests and dark money from all levels of government — ensuring that every American has an equal voice, not just the wealthy and well-connected.</p></div><div class="principle"><p class="principle-num">Principle 03</p><h3 class="principle-title">Term Limits</h3><p class="principle-body">No one should hold political power for too long. Career politicians who have spent decades in office are no longer public servants — they are an entrenched class insulated from accountability. We will institute term limits for all elected officials to foster a government that works for the people. Democracy thrives when fresh perspectives, new ideas, and genuine public service replace the stagnation of career politics. The people — not incumbents — decide the length.</p></div><div class="principle"><p class="principle-num">Principle 04</p><h3 class="principle-title">Restore Faith in Media</h3><p class="principle-body">A well-informed electorate is the cornerstone of self-governance. Today, corporate consolidation, algorithmic echo chambers, and the 1987 repeal of the Fairness Doctrine have allowed disinformation, propaganda, and deliberately one-sided narratives to dominate our airwaves and digital spaces. We will restore meaningful standards of fairness and accuracy in media — because democracy cannot function when the public cannot trust the information it receives.</p></div><div class="principle"><p class="principle-num">Principle 05</p><h3 class="principle-title">End Citizens United</h3><p class="principle-body">The Supreme Court's Citizens United decision opened the floodgates to unlimited corporate money in elections, distorting the will of the people and turning our democratic process into an auction. Money is not speech. Corporations are not people. We will fight to overturn Citizens United and restore the fundamental principle that elections belong to voters — not to billionaires, not to corporate PACs, not to the highest bidder. The integrity of our democracy demands nothing less.</p></div><div class="principle"><p class="principle-num">Principle 06</p><h3 class="principle-title">Restore Our Constitutional Rights</h3><p class="principle-body">Every right guaranteed by the Constitution will be protected and expanded — not eroded by political convenience, judicial overreach, or legislative neglect. Every American deserves the freedom and equality promised in our founding documents, regardless of where they live, what they look like, or what party they belong to. That means the entire Bill of Rights — not just the amendments one side finds useful. Every time. No exceptions.</p></div><div class="principle"><p class="principle-num">Principle 07</p><h3 class="principle-title">End Party Domination</h3><p class="principle-body">The current two-party system has failed the American people. The duopoly preserves itself through rigged ballot access laws, closed primaries, and debate exclusions designed to shut out competition and stifle real reform. It's time to break these chains. We stand for open debates, fair ballot access, and ranked-choice options that give voters a genuine choice. A government truly of the people, by the people, and for the people cannot be owned by just two parties.</p></div><div class="principle"><p class="principle-num">Principle 08</p><h3 class="principle-title">Comprehensive Tax Reform</h3><p class="principle-body">Our tax system is rigged — built over decades by and for the wealthy, special interests, and corporations. While working families and small businesses pay their fair share, the ultra-rich exploit endless loopholes. We will fight for a fair, simplified, and transparent tax system where everyone contributes equitably. Middle-class Americans should not carry the burden of a system designed in favor of the elite. We stand for policies that stimulate real economic growth while reducing the load on ordinary citizens.</p></div><div class="principle"><p class="principle-num">Principle 09</p><h3 class="principle-title">Ban Stock &amp; Crypto Trading for Officials</h3><p class="principle-body">Public office is a public trust — not a personal trading floor. We will enact and enforce a comprehensive ban on the ownership and trading of individual stocks, cryptocurrencies, and speculative assets for the President, Vice President, Cabinet members, all members of Congress, federal judges, Supreme Court justices, senior staff, and their spouses and dependent children. Existing holdings must be placed in a verified blind trust or fully divested within 90 days of taking office. No exceptions.</p></div></div></div></section>
+
+<section class="why" id="why"><div class="why-inner"><div class="why-left"><p class="section-label">Why We Exist</p><h2 class="section-title" style="color:#fff">For every American who gave up on politics — don't.</h2><div class="section-rule"></div><p>We didn't start this party because it was easy. We started it because we looked at a two-year-old child and couldn't justify handing him a country owned by corporations, lobbyists, and a political class that answers only to its donors.</p><p>The United American Party is not aligned with the left or the right. We are aligned with the Constitution, with working families, and with the idea that accountability is not optional — in either party.</p><p>We deliberately differentiate ourselves from billionaire-backed vanity projects and partisan front groups. This movement is funded by people, not plutocrats. And it will stay that way.</p></div><div class="why-right"><blockquote>"We are not left. We are not right. We are United Americans — and we are done waiting for the two parties to fix the problems they created."</blockquote><cite>— United American Party Founding Charter, January 20, 2025</cite></div></div></section>
+
+<section class="map-section" id="ballot-map"><div class="map-section-inner"><p class="section-label">Ballot Access</p><h2 class="section-title">State-by-State Requirements</h2><div class="section-rule"></div><p style="color:var(--muted);font-size:.95rem;line-height:1.75;max-width:680px;margin-bottom:.5rem">Click any state to see filing requirements for U.S. Senate and U.S. House races — and when you need to have your signatures in. Always gather 30–50% more signatures than required; major-party legal teams routinely challenge petition sheets on technicalities.</p><div class="map-container"><div><svg id="state-map" viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg"><path class="state-path" id="AL" d="M590,370 L600,370 L605,430 L590,432 L582,410 Z" title="Alabama"/><path class="state-path" id="AK" d="M90,480 L180,480 L200,530 L150,560 L80,545 Z" title="Alaska"/><path class="state-path" id="AZ" d="M165,330 L235,330 L240,395 L170,410 Z" title="Arizona"/><path class="state-path" id="AR" d="M540,340 L590,340 L590,370 L540,370 Z" title="Arkansas"/><path class="state-path" id="CA" d="M95,230 L155,220 L170,300 L160,340 L100,370 L75,320 Z" title="California"/><path class="state-path" id="CO" d="M285,275 L370,270 L375,330 L285,335 Z" title="Colorado"/><path class="state-path" id="CT" d="M760,195 L775,190 L778,210 L763,215 Z" title="Connecticut"/><path class="state-path" id="DE" d="M745,235 L757,230 L760,250 L748,252 Z" title="Delaware"/><path class="state-path" id="FL" d="M605,432 L660,428 L690,465 L665,500 L635,510 L610,480 Z" title="Florida"/><path class="state-path" id="GA" d="M615,380 L660,375 L665,428 L605,432 L600,430 L605,380 Z" title="Georgia"/><path class="state-path" id="HI" d="M260,530 L310,525 L315,555 L265,558 Z" title="Hawaii"/><path class="state-path" id="ID" d="M195,155 L240,148 L250,235 L215,245 L195,220 Z" title="Idaho"/><path class="state-path" id="IL" d="M545,235 L580,232 L585,300 L545,305 Z" title="Illinois"/><path class="state-path" id="IN" d="M580,232 L615,228 L618,290 L585,300 Z" title="Indiana"/><path class="state-path" id="IA" d="M495,215 L545,210 L545,250 L495,255 Z" title="Iowa"/><path class="state-path" id="KS" d="M395,290 L475,285 L478,335 L395,340 Z" title="Kansas"/><path class="state-path" id="KY" d="M588,295 L655,285 L660,315 L590,325 Z" title="Kentucky"/><path class="state-path" id="LA" d="M530,400 L580,395 L590,435 L545,445 L520,425 Z" title="Louisiana"/><path class="state-path" id="ME" d="M800,120 L835,110 L840,165 L800,168 Z" title="Maine"/><path class="state-path" id="MD" d="M710,240 L745,232 L748,252 L720,260 Z" title="Maryland"/><path class="state-path" id="MA" d="M775,175 L815,168 L820,192 L775,195 Z" title="Massachusetts"/><path class="state-path" id="MI" d="M580,160 L635,155 L640,210 L585,215 Z" title="Michigan"/><path class="state-path" id="MN" d="M475,145 L530,140 L535,210 L480,215 Z" title="Minnesota"/><path class="state-path" id="MS" d="M555,360 L590,355 L590,420 L555,425 Z" title="Mississippi"/><path class="state-path" id="MO" d="M498,278 L545,272 L548,340 L500,345 Z" title="Missouri"/><path class="state-path" id="MT" d="M245,130 L380,125 L382,195 L248,200 Z" title="Montana"/><path class="state-path" id="NE" d="M395,245 L475,240 L478,285 L395,290 Z" title="Nebraska"/><path class="state-path" id="NV" d="M148,218 L195,212 L200,300 L165,310 L140,270 Z" title="Nevada"/><path class="state-path" id="NH" d="M788,148 L805,143 L805,178 L790,182 Z" title="New Hampshire"/><path class="state-path" id="NJ" d="M748,212 L762,208 L763,232 L750,235 Z" title="New Jersey"/><path class="state-path" id="NM" d="M270,335 L355,328 L358,398 L272,405 Z" title="New Mexico"/><path class="state-path" id="NY" d="M710,170 L785,155 L788,195 L712,210 Z" title="New York"/><path class="state-path" id="NC" d="M652,318 L730,308 L735,340 L655,350 Z" title="North Carolina"/><path class="state-path" id="ND" d="M380,125 L470,120 L472,168 L382,172 Z" title="North Dakota"/><path class="state-path" id="OH" d="M618,228 L660,222 L665,285 L620,290 Z" title="Ohio"/><path class="state-path" id="OK" d="M395,340 L498,332 L500,378 L395,382 Z" title="Oklahoma"/><path class="state-path" id="OR" d="M108,175 L195,165 L198,220 L110,228 Z" title="Oregon"/><path class="state-path" id="PA" d="M668,205 L745,197 L748,232 L670,238 Z" title="Pennsylvania"/><path class="state-path" id="RI" d="M778,192 L788,190 L790,205 L780,207 Z" title="Rhode Island"/><path class="state-path" id="SC" d="M658,345 L700,338 L708,375 L660,382 Z" title="South Carolina"/><path class="state-path" id="SD" d="M380,172 L470,168 L472,218 L382,222 Z" title="South Dakota"/><path class="state-path" id="TN" d="M565,320 L655,310 L658,345 L567,355 Z" title="Tennessee"/><path class="state-path" id="TX" d="M358,340 L498,332 L500,445 L418,470 L360,440 Z" title="Texas"/><path class="state-path" id="UT" d="M242,250 L285,245 L288,330 L245,335 Z" title="Utah"/><path class="state-path" id="VT" d="M775,148 L790,143 L790,178 L778,182 Z" title="Vermont"/><path class="state-path" id="VA" d="M660,280 L735,268 L740,308 L660,318 Z" title="Virginia"/><path class="state-path" id="WA" d="M108,128 L195,120 L198,168 L110,175 Z" title="Washington"/><path class="state-path" id="WV" d="M665,255 L710,248 L712,285 L668,290 Z" title="West Virginia"/><path class="state-path" id="WI" d="M530,158 L578,153 L582,215 L533,218 Z" title="Wisconsin"/><path class="state-path" id="WY" d="M285,200 L375,193 L378,260 L287,265 Z" title="Wyoming"/><g style="font-family:'Barlow Condensed',sans-serif;font-size:8px;fill:#1A1A1A;pointer-events:none;font-weight:600"><text x="591" y="405">AL</text><text x="115" y="515">AK</text><text x="190" y="372">AZ</text><text x="555" y="358">AR</text><text x="110" y="295">CA</text><text x="315" y="305">CO</text><text x="763" y="205">CT</text><text x="748" y="243">DE</text><text x="638" y="465">FL</text><text x="630" y="408">GA</text><text x="275" y="543">HI</text><text x="210" y="197">ID</text><text x="554" y="270">IL</text><text x="592" y="260">IN</text><text x="510" y="235">IA</text><text x="425" y="315">KS</text><text x="612" y="308">KY</text><text x="540" y="420">LA</text><text x="808" y="138">ME</text><text x="720" y="248">MD</text><text x="787" y="185">MA</text><text x="598" y="185">MI</text><text x="494" y="178">MN</text><text x="563" y="390">MS</text><text x="510" y="310">MO</text><text x="300" y="163">MT</text><text x="422" y="265">NE</text><text x="158" y="258">NV</text><text x="791" y="163">NH</text><text x="750" y="222">NJ</text><text x="297" y="368">NM</text><text x="740" y="183">NY</text><text x="682" y="332">NC</text><text x="412" y="148">ND</text><text x="633" y="258">OH</text><text x="435" y="358">OK</text><text x="140" y="198">OR</text><text x="697" y="218">PA</text><text x="781" y="200">RI</text><text x="670" y="362">SC</text><text x="412" y="195">SD</text><text x="598" y="335">TN</text><text x="418" y="400">TX</text><text x="255" y="292">UT</text><text x="778" y="163">VT</text><text x="688" y="295">VA</text><text x="140" y="148">WA</text><text x="682" y="270">WV</text><text x="547" y="185">WI</text><text x="322" y="230">WY</text></g></svg><div class="map-tip" style="background:rgba(201,146,58,.1);border:1px solid rgba(201,146,58,.3);border-radius:3px;padding:1rem 1.25rem;margin-top:1rem"><p style="font-size:.82rem;color:var(--muted);line-height:1.65"><strong style="color:var(--navy)">⚠️ Pro-Tip for Ballot Strategy:</strong> Always gather <strong style="color:var(--navy)">30–50% more signatures</strong> than the legal statutory minimum. Opposing major-party legal operations routinely file technical challenges against independent petitions to disqualify signatures on minor clerical errors — messy handwriting, incomplete addresses, or unregistered signers.</p></div></div><div class="state-info-panel" id="state-panel"><input class="state-search" id="state-search" placeholder="Search state..." autocomplete="off"><div id="state-panel-content"><div class="state-placeholder"><div class="icon">🗺️</div><p>Click any state on the map or search above to view ballot access requirements</p></div></div></div></div></div></section>
+
+<section class="plan" id="roadmap"><div class="plan-inner"><p class="section-label">The Roadmap</p><h2 class="section-title" style="color:#fff">Building the machine — step by step.</h2><div class="section-rule"></div><div class="plan-steps"><div class="plan-step"><p class="step-phase">Phase 1 — Federal</p><h4 class="step-title">FEC Registration</h4><p class="step-body">File FEC Form 1 — Statement of Organization — within 10 days of raising or spending more than $1,000. Appoint treasurer. No fee required.</p><span class="step-status pending">⏳ In Progress</span></div><div class="plan-step"><p class="step-phase">Phase 2 — IRS</p><h4 class="step-title">Tax-Exempt Status</h4><p class="step-body">Obtain EIN, file IRS Form 8871 within 24 hours of establishment. Section 527 political organization status for full compliance.</p><span class="step-status pending">⏳ In Progress</span></div><div class="plan-step"><p class="step-phase">Phase 3 — North Dakota</p><h4 class="step-title">State Registration</h4><p class="step-body">Register as a Political Committee with ND Secretary of State. $25 fee. Later: 7,000 signatures for full ballot access statewide.</p><span class="step-status pending">⏳ In Progress</span></div><div class="plan-step"><p class="step-phase">Phase 4 — Fundraising</p><h4 class="step-title">Build the War Chest</h4><p class="step-body">Goal: $50k. Crowdfunding from ordinary Americans only — zero corporate donations. FEC paperwork files the moment we cross the $1,000 threshold.</p><span class="step-status urgent">🔴 Needs Action</span></div><div class="plan-step"><p class="step-phase">Phase 5 — Candidates</p><h4 class="step-title">First Candidates</h4><p class="step-body">Targeting every district where voters are tired of the duopoly. Building a full slate of pledge-signing candidates who answer to people, not donors.</p><span class="step-status urgent">🔴 Needs Action</span></div><div class="plan-step"><p class="step-phase">Platform</p><h4 class="step-title">Principles Document</h4><p class="step-body">9-principle living document published. Candidate pledge system active. Political Integrity Index integration for full financial transparency.</p><span class="step-status done">✅ Complete</span></div></div></div></section>
+
+<div class="pledge-trigger-section" id="pledge"><div class="pledge-trigger-inner"><h2>Take the Political Integrity Pledge</h2><p>Every United American Party candidate commits publicly to full financial transparency, zero corporate PAC money, a Congressional stock trading ban, a five-year lobbying moratorium, and overturning Citizens United. These are not suggestions — they are requirements. Candidates are tracked through the Political Integrity Index at <a href="https://politicalintegrity.us" target="_blank" rel="noopener noreferrer" style="color:var(--gold-light)">politicalintegrity.us</a>.</p><button class="btn-gold" id="open-pledge-modal" style="cursor:pointer">Sign the Pledge Now</button></div></div>
+
+<div class="modal-overlay" id="pledge-modal"><div class="modal"><div class="modal-header"><button class="modal-close" id="close-pledge-modal">✕</button><h2>The Political Integrity Pledge</h2><p>United American Party · Administered by politicalintegrity.us</p></div><div class="modal-body"><div id="pledge-form-wrap"><p style="font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem">By signing, you publicly commit to the following four pillars — and consent to being tracked on the Political Integrity Index for the duration of your service.</p><div class="pledge-commitments"><div class="pledge-commitment"><span class="check">★</span><p><strong>Reject all corporate PAC money</strong> — no donations from corporate political action committees, ever.</p></div><div class="pledge-commitment"><span class="check">★</span><p><strong>Support a Congressional stock trading ban</strong> — and hold no individual stocks or crypto while in office.</p></div><div class="pledge-commitment"><span class="check">★</span><p><strong>Support a five-year lobbying ban</strong> for former members of Congress — closing the revolving door permanently.</p></div><div class="pledge-commitment"><span class="check">★</span><p><strong>Support overturning Citizens United</strong> — restoring the principle that money is not speech and corporations are not people.</p></div></div><div class="pledge-form-fields"><div><label>Full Name *</label><input type="text" id="pledge-name" placeholder="Your full legal name" required/></div><div><label>Email Address *</label><input type="email" id="pledge-email" placeholder="your@email.com" required/></div><div><label>Phone Number</label><input type="tel" id="pledge-phone" placeholder="(optional)"/></div><div><label>State</label><select id="pledge-state"><option value="">— Select your state —</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option></select></div><div><label>Are you running for office?</label><select id="pledge-candidate"><option value="">— Select —</option><option>Yes, I am a candidate</option><option>I am considering running</option><option>No, I am a supporter / citizen</option></select></div><div><label>Office Sought (if applicable)</label><input type="text" id="pledge-office" placeholder="e.g., U.S. House — ND-01, State Senate, etc."/></div><div><label>Message (optional)</label><textarea id="pledge-message" placeholder="Why you're taking the pledge..."></textarea></div><div class="pledge-agree"><input type="checkbox" id="pledge-agree-check"/><label for="pledge-agree-check">I have read and agree to the four pillars above. I understand this pledge is public, that my compliance will be tracked on the Political Integrity Index, and that the United American Party will publish my name as a signatory.</label></div><button class="btn-gold" id="submit-pledge" style="margin-top:.5rem;padding:1rem 2rem;font-size:1rem">Submit the Pledge</button></div></div><div class="form-success" id="pledge-success"><div class="check-big">🇺🇸</div><h3>Pledge Received.</h3><p>Thank you for your commitment to political integrity. Your pledge has been recorded and submitted to the United American Party. We'll be in touch at the email you provided.<br/><br/>You can also verify your submission by emailing us directly at <a href="mailto:americanparty2026@gmail.com" style="color:var(--gold)">americanparty2026@gmail.com</a>.</p><button class="btn-gold" style="margin-top:1.5rem" onclick="document.getElementById('pledge-modal').classList.remove('open')">Close</button></div></div></div></div>
+
+<div class="donate-section" id="donate"><div class="donate-inner"><p class="section-label">Support the Movement</p><h2 class="section-title">100% People-Funded</h2><div class="section-rule" style="margin:0 auto 1.5rem"></div><p style="color:var(--muted);font-size:.95rem;line-height:1.8;max-width:540px;margin:0 auto 0">We take zero corporate money — period. Every dollar goes directly to ballot access, legal fees, and grassroots organizing. Zeffy charges no platform fees, so your full donation reaches us.</p><div class="donate-card"><h3>Donate via Zeffy</h3><p>Zero platform fees — 100% of your contribution goes directly to the United American Party's organizing work.</p><div class="qr-placeholder" id="donate-qr"></div><a href="https://www.zeffy.com/en-US/donation-form/united-american-party--2026" target="_blank" rel="noopener noreferrer" class="btn-gold" style="width:100%;text-align:center">Donate Now →</a></div></div></div>
+
+<section class="join" id="join"><div class="join-inner"><p class="section-label">Take Action</p><h2 class="section-title">Add your name. Fuel the fight.</h2><div class="section-rule" style="margin:0 auto 2rem"></div><p>We are not waiting for permission. We are building the infrastructure to break the two-party monopoly right now. Sign up for updates — no spam, just action items and real deadlines.</p><div class="join-form"><input type="text" id="join-name" placeholder="Your full name"/><input type="email" id="join-email" placeholder="Your email address"/><input type="text" id="join-zip" placeholder="Your ZIP code"/><button class="btn-gold" style="padding:.9rem 2rem;font-size:1rem" id="join-submit">I'm In — Sign Me Up</button></div><p class="join-divider">— follow the movement —</p><div class="social-links"><a href="https://x.com/UniteAmerica48" class="social-link" target="_blank" rel="noopener noreferrer">✕ Twitter / X</a><a href="https://www.facebook.com/profile.php?id=61590689489107" class="social-link" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://substack.com/@unitedamericanparty" class="social-link" target="_blank" rel="noopener noreferrer">Substack</a><a href="https://www.zeffy.com/en-US/donation-form/united-american-party--2026" class="social-link" target="_blank" rel="noopener noreferrer">Zeffy</a><a href="mailto:americanparty2026@gmail.com" class="social-link">Email United American Party</a></div></div></section>
+
+<footer><div class="footer-inner"><span class="footer-brand"><em>United</em> American Party</span><nav class="footer-links"><a href="#platform">Platform</a><a href="#why">Our Story</a><a href="#ballot-map">Ballot Access</a><a href="#roadmap">Roadmap</a><a href="#pledge">Take the Pledge</a><a href="#join">Join</a><a href="mailto:americanparty2026@gmail.com">Email United American Party</a></nav><p class="footer-copy">Founded January 20, 2025 · North Dakota · Paid for by the United American Party · Not affiliated with any corporate PAC · americanparty2026@gmail.com · #UnitedAmericanParty #EndTheUniparty</p></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+// State data (same as before, included for map)
+const stateData = {
+  AL:{name:"Alabama",senate:"2% of total votes cast for U.S. Rep in the last general election",house:"2% of total votes cast for U.S. Rep in that congressional district",deadline:"May 19, 2026"},
+  AK:{name:"Alaska",senate:"No signatures required (Top-4 primary system; open to all candidates)",house:"No signatures required (Top-4 primary system; open to all candidates)",deadline:"June 1, 2026"},
+  AZ:{name:"Arizona",senate:"3% of all registered unaffiliated voters statewide",house:"3% of all registered unaffiliated voters in the district",deadline:"April 6, 2026"},
+  AR:{name:"Arkansas",senate:"3% of total district/state voters OR 2,000 signatures, whichever is less",house:"3% of district voters OR 2,000 signatures, whichever is less",deadline:"May 1, 2026"},
+  CA:{name:"California",senate:"40–60 nomination signatures (Top-Two primary system)",house:"40–60 nomination signatures (Top-Two primary system)",deadline:"March 6, 2026"},
+  CO:{name:"Colorado",senate:"1,000 signatures per congressional district",house:"2% of votes cast for U.S. Rep in that district in the last election",deadline:"July 9, 2026"},
+  CT:{name:"Connecticut",senate:"1% of votes cast for that office in the last election, max 7,500",house:"1% of votes cast for that office in the last election",deadline:"August 5, 2026"},
+  DE:{name:"Delaware",senate:"1% of all eligible registered voters in the state",house:"1% of all eligible registered voters in the district",deadline:"September 1, 2026"},
+  FL:{name:"Florida",senate:"1% of registered voters statewide (or pay qualifying fee)",house:"1% of registered voters in the district (or pay qualifying fee)",deadline:"Senate: Apr 24, 2026 / House: Jun 12, 2026"},
+  GA:{name:"Georgia",senate:"1% of total registered voters statewide",house:"5% of total registered voters in the district",deadline:"July 14, 2026"},
+  HI:{name:"Hawaii",senate:"15–25 signatures",house:"15–25 signatures",deadline:"June 2, 2026"},
+  ID:{name:"Idaho",senate:"1,000 signatures",house:"500 signatures",deadline:"August 25, 2026"},
+  IL:{name:"Illinois",senate:"25,000 signatures",house:"5%–8% of votes cast in the last district election",deadline:"May 26, 2026"},
+  IN:{name:"Indiana",senate:"2% of total votes cast for Secretary of State in the last race",house:"2% of total votes cast for Secretary of State in that district",deadline:"June 30, 2026"},
+  IA:{name:"Iowa",senate:"1,500 signatures",house:"375 signatures",deadline:"August 14, 2026"},
+  KS:{name:"Kansas",senate:"4% of total registered voters statewide",house:"4% of total registered voters in the district",deadline:"August 3, 2026"},
+  KY:{name:"Kentucky",senate:"5,000 signatures",house:"400 signatures",deadline:"June 2, 2026"},
+  LA:{name:"Louisiana",senate:"No signatures required (Majority-vote primary system)",house:"No signatures required (Majority-vote primary system)",deadline:"Senate: Feb 13, 2026 / House: Aug 7, 2026"},
+  ME:{name:"Maine",senate:"2,000–3,000 signatures",house:"1,000–1,500 signatures",deadline:"June 1, 2026"},
+  MD:{name:"Maryland",senate:"1% of total registered voters statewide, max 10,000",house:"1% of total registered voters in the district",deadline:"August 3, 2026"},
+  MA:{name:"Massachusetts",senate:"10,000 signatures",house:"2,000 signatures",deadline:"August 25, 2026"},
+  MI:{name:"Michigan",senate:"12,000–60,000 signatures",house:"3,000–6,000 signatures",deadline:"July 16, 2026"},
+  MN:{name:"Minnesota",senate:"2,000 signatures",house:"500 signatures",deadline:"June 2, 2026"},
+  MS:{name:"Mississippi",senate:"2,500 signatures",house:"200 signatures",deadline:"March 1, 2026"},
+  MO:{name:"Missouri",senate:"10,000 signatures",house:"2% of total votes cast in the last district election",deadline:"August 3, 2026"},
+  MT:{name:"Montana",senate:"5% of votes cast for winner of last statewide race",house:"5% of votes cast for winner of last district race",deadline:"June 2, 2026"},
+  NE:{name:"Nebraska",senate:"4,000 signatures",house:"2,000 signatures",deadline:"September 1, 2026"},
+  NV:{name:"Nevada",senate:"1% of total votes cast for U.S. Rep statewide in last race",house:"1% of total votes cast for U.S. Rep in that district",deadline:"June 12, 2026"},
+  NH:{name:"New Hampshire",senate:"3,000 signatures",house:"1,500 signatures",deadline:"September 2, 2026"},
+  NJ:{name:"New Jersey",senate:"800 signatures",house:"100 signatures",deadline:"June 2, 2026"},
+  NM:{name:"New Mexico",senate:"3% of total votes cast for governor statewide",house:"3% of total votes cast for governor in the district",deadline:"June 25, 2026"},
+  NY:{name:"New York",senate:"45,000 signatures",house:"3,500 signatures",deadline:"May 26, 2026"},
+  NC:{name:"North Carolina",senate:"1.5% of total votes cast for governor in the last election",house:"1.5% of total votes cast for governor in that district",deadline:"March 3, 2026"},
+  ND:{name:"North Dakota",senate:"300 signatures",house:"300 signatures",deadline:"August 31, 2026"},
+  OH:{name:"Ohio",senate:"5,000 signatures",house:"1% of total votes cast for governor in that district",deadline:"May 4, 2026"},
+  OK:{name:"Oklahoma",senate:"3% of total registered voters statewide (or pay fee)",house:"3% of total registered voters in district (or pay fee)",deadline:"April 3, 2026"},
+  OR:{name:"Oregon",senate:"1% of votes cast for president in the state in the last race",house:"1% of votes cast for president in that district in the last race",deadline:"August 25, 2026"},
+  PA:{name:"Pennsylvania",senate:"2% of largest vote total for a statewide winner",house:"2% of largest vote total for a district winner",deadline:"August 3, 2026"},
+  RI:{name:"Rhode Island",senate:"1,000 signatures",house:"500 signatures",deadline:"July 10, 2026"},
+  SC:{name:"South Carolina",senate:"10,000 signatures",house:"5% of active registered voters in district, max 10,000",deadline:"July 15, 2026"},
+  SD:{name:"South Dakota",senate:"1% of total votes cast for governor statewide in last race",house:"1% of total votes cast for governor in that district",deadline:"June 2, 2026"},
+  TN:{name:"Tennessee",senate:"25 signatures",house:"25 signatures",deadline:"April 2, 2026"},
+  TX:{name:"Texas",senate:"1% of total votes cast for governor statewide in last race",house:"5% of total votes cast for governor in district, max 500",deadline:"May 14, 2026"},
+  UT:{name:"Utah",senate:"1,000 signatures",house:"300 signatures",deadline:"March 17, 2026"},
+  VT:{name:"Vermont",senate:"500 signatures",house:"500 signatures",deadline:"June 11, 2026"},
+  VA:{name:"Virginia",senate:"10,000 signatures",house:"1,000 signatures",deadline:"June 9, 2026"},
+  WA:{name:"Washington",senate:"No signatures required (Top-Two primary system; fee-based)",house:"No signatures required (Top-Two primary system; fee-based)",deadline:"May 15, 2026"},
+  WV:{name:"West Virginia",senate:"1% of total votes cast for that office in the last election",house:"1% of total votes cast for that office in the last election",deadline:"August 1, 2026"},
+  WI:{name:"Wisconsin",senate:"2,000–4,000 signatures",house:"1,000–2,000 signatures",deadline:"June 1, 2026"},
+  WY:{name:"Wyoming",senate:"2% of total votes cast for U.S. Representative statewide",house:"2% of total votes cast for U.S. Representative in that district",deadline:"August 24, 2026"},
+};
+function renderStatePanel(abbr) {
+  const d = stateData[abbr];
+  if (!d) return;
+  document.getElementById('state-panel-content').innerHTML = `<h3>${d.name}</h3><p class="deadline">📅 2026 Deadline: ${d.deadline}</p><div class="info-block"><div class="info-block-label">🏛️ U.S. Senate Requirements</div><div class="info-block-value">${d.senate}</div></div><div class="info-block"><div class="info-block-label">🏠 U.S. House Requirements</div><div class="info-block-value">${d.house}</div></div><div class="map-tip"><p><strong>Remember:</strong> Collect 30–50% more signatures than required. Challenge campaigns can disqualify signatures for minor errors.</p></div>`;
+  document.querySelectorAll('.state-path').forEach(p => p.classList.remove('selected'));
+  const el = document.getElementById(abbr);
+  if (el) el.classList.add('selected');
+}
+document.querySelectorAll('.state-path').forEach(path => { path.addEventListener('click', () => renderStatePanel(path.id)); });
+const stateSearch = document.getElementById('state-search');
+stateSearch.addEventListener('input', function() {
+  const val = this.value.toLowerCase().trim();
+  if (!val) return;
+  for (const [abbr, data] of Object.entries(stateData)) {
+    if (data.name.toLowerCase().includes(val) || abbr.toLowerCase() === val) { renderStatePanel(abbr); break; }
+  }
+});
+document.getElementById('open-pledge-modal').addEventListener('click', () => { document.getElementById('pledge-modal').classList.add('open'); });
+document.getElementById('close-pledge-modal').addEventListener('click', () => { document.getElementById('pledge-modal').classList.remove('open'); });
+document.getElementById('pledge-modal').addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+document.getElementById('submit-pledge').addEventListener('click', function() {
+  const name = document.getElementById('pledge-name').value.trim();
+  const email = document.getElementById('pledge-email').value.trim();
+  const agreed = document.getElementById('pledge-agree-check').checked;
+  if (!name || !email) { alert('Please enter your full name and email address.'); return; }
+  if (!agreed) { alert('Please read and agree to the pledge commitments to continue.'); return; }
+  const phone = document.getElementById('pledge-phone').value.trim();
+  const state = document.getElementById('pledge-state').value;
+  const candidate = document.getElementById('pledge-candidate').value;
+  const office = document.getElementById('pledge-office').value.trim();
+  const message = document.getElementById('pledge-message').value.trim();
+  const subject = encodeURIComponent(`Political Integrity Pledge — ${name}`);
+  const body = encodeURIComponent(`POLITICAL INTEGRITY PLEDGE SUBMISSION\n======================================\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nState: ${state || 'Not provided'}\nRunning for office: ${candidate || 'Not specified'}\nOffice sought: ${office || 'N/A'}\n\nPLEDGE COMMITMENTS AGREED TO:\n• Reject all corporate PAC money\n• Support a Congressional stock trading ban and hold no individual stocks while in office\n• Support a five-year lobbying ban for former members of Congress\n• Support overturning Citizens United\n\nMessage:\n${message || 'None'}\n\nSubmitted via unitedamericanparty.carrd.co`);
+  window.location.href = `mailto:americanparty2026@gmail.com?subject=${subject}&body=${body}`;
+  setTimeout(() => { document.getElementById('pledge-form-wrap').style.display = 'none'; document.getElementById('pledge-success').style.display = 'block'; }, 800);
+});
+document.getElementById('join-submit').addEventListener('click', function() {
+  const name = document.getElementById('join-name').value.trim();
+  const email = document.getElementById('join-email').value.trim();
+  const zip = document.getElementById('join-zip').value.trim();
+  if (!name || !email) { alert('Please enter your name and email to join.'); return; }
+  const subject = encodeURIComponent(`New Supporter — ${name}`);
+  const body = encodeURIComponent(`NAME: ${name}\nEMAIL: ${email}\nZIP: ${zip || 'Not provided'}\n\nThis person signed up via the United American Party website.`);
+  window.location.href = `mailto:americanparty2026@gmail.com?subject=${subject}&body=${body}`;
+  this.textContent = '✓ You\'re In!'; this.style.background = '#2d8a4e'; this.disabled = true;
+});
+if (typeof QRCode !== 'undefined') {
+  new QRCode(document.getElementById("donate-qr"), {
+    text: "https://www.zeffy.com/en-US/donation-form/united-american-party--2026",
+    width: 136, height: 136, colorDark: "#000000", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H
+  });
+}
+</script>
+</body>
+</html>
